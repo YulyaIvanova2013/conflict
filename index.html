@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+    :root{
+        --bg1:#e8f0ff;
+        --bg2:#efe7ff;
+        --card:#ffffff;
+        --primary:#6b5bdb;
+        --primary-dark:#5142bf;
+        --secondary:#4f8cff;
+        --text:#24324a;
+        --shadow:0 10px 24px rgba(77, 67, 146, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body{
+        margin:0;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        color:var(--text);
+        background: linear-gradient(135deg, var(--bg1), var(--bg2));
+        min-height:100vh;
+        padding:24px;
+    }
+
+    .page{
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+
+    h1{
+        text-align:center;
+        color:var(--primary-dark);
+        margin: 0 0 10px;
+        font-size: 36px;
+    }
+
+    .buttons{
+        text-align:center;
+        margin: 20px 0;
+    }
+
+    .button{
+        background-color: var(--primary);
+        color: white;
+        font-size: 18px;
+        padding: 12px 20px;
+        margin: 0 10px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: background-color .3s ease, transform .2s ease;
+        border: 0;
+    }
+
+    .button:hover{
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .button.active{
+        background-color: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+    .task-container{
+        background: var(--card);
+        border-radius: 22px;
+        padding: 30px;
+        box-shadow: var(--shadow);
+        min-height: 500px;
+        margin-top: 20px;
+    }
+
+    .task-title{
+        text-align:center;
+        color:var(--primary-dark);
+        margin: 0 0 18px;
+        font-size: 28px;
+        font-weight: bold;
+    }
+
+    .task-content{
+        font-size: 20px;
+        color: var(--text);
+        line-height: 1.6;
+        margin-bottom: 24px;
+    }
+
+    .instructions{
+        font-size: 20px;
+        margin-bottom: 12px;
+        font-weight: bold;
+    }
+
+    .message{
+        text-align:center;
+        margin-top:16px;
+        font-size:20px;
+        font-weight:700;
+        color:var(--primary-dark);
+        min-height: 24px;
+    }
+
+    .cover-image {
+        width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    .task-frame{
+        width: 100%;
+        min-height: 620px;
+        border: 0;
+        border-radius: 14px;
+        background: #fff;
+    }
+
+    @media (max-width: 900px){
+        .page{
+            padding: 15px;
+        }
+
+        h1{
+            font-size: 28px;
+        }
+
+        .button{
+            font-size: 16px;
+            margin: 6px;
+        }
+
+        .task-title{
+            font-size: 24px;
+        }
+
+        .task-content, .instructions{
+            font-size: 18px;
+        }
+
+        .task-container{
+            padding: 16px;
+        }
+    }
+    </style>
+</head>
+<body>
+<div class="page">
+    <div class="buttons">
+        <button class="button" type="button" onclick="openTask('tasks/phrases.html', this)">Conflict Phrases</button>
+        <button class="button" type="button" onclick="openTask('tasks/questions.html', this)">Match the Questions and the Answers</button>
+        <button class="button" type="button" onclick="openTask('tasks/monologue.html', this)">Monologue</button>
+    </div>
+
+    <!-- Cover Image -->
+    <img src="images/1.jpg" alt="Cover Image" class="cover-image" id="coverImage">
+
+    <div class="task-container" id="taskContainer" style="display:none;">
+        <div class="task-title" id="taskTitle"></div>
+        <iframe class="task-frame" id="taskFrame" title="Task"></iframe>
+    </div>
+</div>
+
+<script>
+    function openTask(taskUrl, button){
+        // Задания теперь переключаются внутри этого файла, без перехода на другую страницу.
+        const taskFrame = document.getElementById('taskFrame');
+        const taskContainer = document.getElementById('taskContainer');
+        const taskTitle = document.getElementById('taskTitle');
+        const coverImage = document.getElementById('coverImage');
+
+        taskFrame.src = taskUrl;
+        taskContainer.style.display = 'block';
+        coverImage.style.display = 'none';
+        taskTitle.textContent = button.textContent;
+
+        document.querySelectorAll('.button').forEach(function(btn){
+            btn.classList.remove('active');
+        });
+        button.classList.add('active');
+    }
+</script>
+</body>
+</html>
